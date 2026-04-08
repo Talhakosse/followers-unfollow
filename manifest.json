@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Instagram Follower Analyzer",
+  "version": "1.0",
+  "description": "Seni takip etmeyenleri ve takip etmediklerini analiz et",
+  "permissions": [],
+  "host_permissions": ["https://www.instagram.com/*"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

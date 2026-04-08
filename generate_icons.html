@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Icon Generator - Instagram Follower Analyzer</title>
+<style>
+  body { font-family: sans-serif; background: #111; color: #eee; padding: 30px; }
+  h2 { margin-bottom: 20px; }
+  .canvases { display: flex; gap: 30px; align-items: flex-end; flex-wrap: wrap; }
+  .icon-box { text-align: center; }
+  canvas { display: block; margin-bottom: 8px; border-radius: 6px; }
+  button { background: linear-gradient(135deg, #dc2743, #bc1888); color: white; border: none; padding: 10px 20px; border-radius: 8px; font-size: 14px; cursor: pointer; margin-top: 16px; }
+  button:hover { opacity: 0.85; }
+  p { color: #aaa; margin-top: 16px; font-size: 13px; }
+</style>
+</head>
+<body>
+<h2>Instagram Follower Analyzer — Icon Generator</h2>
+<p>Aşağıdaki butonla ikonları PNG olarak indirin ve <code>icons/</code> klasörüne kaydedin.</p>
+
+<div class="canvases">
+  <div class="icon-box">
+    <canvas id="c128" width="128" height="128"></canvas>
+    <div>128x128</div>
+  </div>
+  <div class="icon-box">
+    <canvas id="c48" width="48" height="48"></canvas>
+    <div>48x48</div>
+  </div>
+  <div class="icon-box">
+    <canvas id="c16" width="16" height="16"></canvas>
+    <div>16x16</div>
+  </div>
+</div>
+
+<button onclick="downloadAll()">Tüm İkonları İndir</button>
+
+<script>
+function drawIcon(canvas) {
+  const size = canvas.width;
+  const ctx = canvas.getContext('2d');
+  const r = size / 2;
+
+  // Background gradient circle
+  const grad = ctx.createLinearGradient(0, size, size, 0);
+  grad.addColorStop(0,   '#f09433');
+  grad.addColorStop(0.25,'#e6683c');
+  grad.addColorStop(0.5, '#dc2743');
+  grad.addColorStop(0.75,'#cc2366');
+  grad.addColorStop(1,   '#bc1888');
+
+  ctx.beginPath();
+  ctx.arc(r, r, r, 0, Math.PI * 2);
+  ctx.fillStyle = grad;
+  ctx.fill();
+
+  // White person silhouette
+  ctx.fillStyle = 'rgba(255,255,255,0.95)';
+
+  const scale = size / 128;
+
+  // Head
+  ctx.beginPath();
+  ctx.arc(45 * scale, 42 * scale, 16 * scale, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Body
+  ctx.beginPath();
+  ctx.ellipse(45 * scale, 85 * scale, 22 * scale, 20 * scale, 0, 0, Math.PI);
+  ctx.fill();
+
+  // Second person (smaller, offset)
+  ctx.fillStyle = 'rgba(255,255,255,0.7)';
+
+  ctx.beginPath();
+  ctx.arc(80 * scale, 48 * scale, 12 * scale, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.beginPath();
+  ctx.ellipse(80 * scale, 84 * scale, 16 * scale, 14 * scale, 0, 0, Math.PI);
+  ctx.fill();
+
+  // Plus badge (top right)
+  const badgeR = 18 * scale;
+  const bx = 100 * scale;
+  const by = 28 * scale;
+
+  ctx.beginPath();
+  ctx.arc(bx, by, badgeR, 0, Math.PI * 2);
+  ctx.fillStyle = '#fff';
+  ctx.fill();
+
+  ctx.strokeStyle = 'rgba(220,39,67,0.3)';
+  ctx.lineWidth = 1.5 * scale;
+  ctx.stroke();
+
+  ctx.fillStyle = '#dc2743';
+  ctx.font = `bold ${22 * scale}px Arial`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('+', bx, by + 1 * scale);
+}
+
+['c128','c48','c16'].forEach(id => {
+  drawIcon(document.getElementById(id));
+});
+
+function downloadAll() {
+  const configs = [
+    { id: 'c128', name: 'icon128.png' },
+    { id: 'c48',  name: 'icon48.png' },
+    { id: 'c16',  name: 'icon16.png' },
+  ];
+  configs.forEach(({ id, name }) => {
+    const canvas = document.getElementById(id);
+    const a = document.createElement('a');
+    a.download = name;
+    a.href = canvas.toDataURL('image/png');
+    a.click();
+  });
+}
+</script>
+</body>
+</html>
